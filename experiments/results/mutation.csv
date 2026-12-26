@@ -1,0 +1,7 @@
+module,mutants,killed_before,score_before,killed_after,score_after
+data,719,567,0.7886,620,0.8623
+eval,366,261,0.7131,306,0.8361
+explain,464,376,0.8103,431,0.9289
+prune,136,113,0.8309,117,0.8603
+tree,423,362,0.8558,393,0.9291
+total,2108,1679,0.7965,1867,0.8857

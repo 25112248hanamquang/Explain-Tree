@@ -5,7 +5,7 @@ Số liệu nằm trong `optimization.csv`, `optimization_profile.txt` và `mach
 
 ## Cách đo
 
-- Bản "trước" là commit `91992e1` lấy từ git, bản "sau" là mã hiện tại. Cả hai dựng cây sâu tối đa 8 tầng.
+- Bản "trước" là lõi trước tối ưu, lưu trong `experiments/baseline_before_r8.tar.gz`, bản "sau" là mã hiện tại. Cả hai dựng cây sâu tối đa 8 tầng.
 - Chỉ đo `build_tree`, không tính thời gian đọc tệp và điền ô trống.
 - Đo 9 lần mỗi bản, chia 3 vòng xen kẽ, báo trung vị và khoảng tứ phân vị (Q1, Q3).
 - Script dừng với lỗi nếu hai bản dựng ra hai cây khác nhau.

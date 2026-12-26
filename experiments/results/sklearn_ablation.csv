@@ -1,0 +1,13 @@
+dataset,variant,acc,acc_std,f1,f1_std
+credit_approval,ours_id3_multiway,0.7986,0.0351,0.7906,0.0398
+credit_approval,ours_c45_multiway,0.8348,0.0411,0.8280,0.0440
+credit_approval,ours_id3_onehot,0.8232,0.0554,0.8191,0.0566
+credit_approval,sklearn_onehot,0.8261,0.0588,0.8221,0.0599
+mushroom,ours_id3_multiway,1.0000,0.0000,1.0000,0.0000
+mushroom,ours_c45_multiway,1.0000,0.0000,1.0000,0.0000
+mushroom,ours_id3_onehot,1.0000,0.0000,1.0000,0.0000
+mushroom,sklearn_onehot,1.0000,0.0000,1.0000,0.0000
+adult,ours_id3_multiway,0.7915,0.0233,0.7100,0.0221
+adult,ours_c45_multiway,0.8115,0.0383,0.7168,0.0628
+adult,ours_id3_onehot,0.8205,0.0253,0.7356,0.0289
+adult,sklearn_onehot,0.8205,0.0267,0.7348,0.0313

@@ -1,6 +1,6 @@
 """Đo tốc độ dựng cây trước và sau khi tối ưu trên cùng máy, cùng dữ liệu (R8).
 
-Bản "trước" lấy từ lịch sử git nên ai có kho mã cũng đo lại được. Mỗi bản chạy trong tiến
+Bản "trước" nằm trong baseline_before_r8.tar.gz nên ai tải mã về cũng đo lại được. Mỗi bản chạy trong tiến
 trình riêng, các vòng đo xen kẽ nhau để máy nóng hay bận không làm lợi cho một bản.
 """
 
@@ -23,7 +23,8 @@ import tempfile
 import time
 from pathlib import Path
 
-BASE_COMMIT = "91992e1"  # Commit cuối cùng trước vòng tối ưu.
+# Lõi src/explaintree ngay trước vòng tối ưu (commit 91992e1 của kho phát triển).
+BASELINE = Path(__file__).parent / "baseline_before_r8.tar.gz"
 RESULTS_DIR = Path("experiments/results")
 MAX_DEPTH = 8
 SEED = 42
@@ -133,14 +134,8 @@ def _write_csv(before: dict[str, dict], after: dict[str, dict]) -> None:
 
 def run_optimization_benchmark() -> None:
     """Đo xen kẽ hai bản rồi ghi optimization.csv, optimization_profile.txt, machine.txt."""
-    archive = subprocess.run(
-        ["git", "archive", BASE_COMMIT, "src/explaintree"], capture_output=True, check=False
-    )
-    if archive.returncode != 0:
-        print(f"Bỏ qua đo trước/sau: cần kho git có commit {BASE_COMMIT}.")
-        return
     with tempfile.TemporaryDirectory() as tmp:
-        with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+        with tarfile.open(BASELINE) as tar:
             tar.extractall(tmp, filter="data")
         sources = {"before": Path(tmp) / "src", "after": Path("src")}
         merged: dict[str, dict[str, dict]] = {"before": {}, "after": {}}

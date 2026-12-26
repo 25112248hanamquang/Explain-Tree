@@ -266,6 +266,10 @@ def main() -> None:
         writer.writerows(summary_rows)
     print(f"Đã ghi kết quả vào {out_csv}")
     run_optimization_benchmark()
+    # Import muộn vì prune_and_sklearn dùng lại các hàm của file này.
+    from prune_and_sklearn import run_extra_experiments
+
+    run_extra_experiments()
 
 
 if __name__ == "__main__":

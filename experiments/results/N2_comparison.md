@@ -27,4 +27,17 @@
 2. **`credit_approval` (`c45` đạt `0.8348` cao hơn cả `sklearn` `0.8261` và `id3` `0.7986`):**
    - Khác biệt thiết kế (đã biết từ mã nguồn): ID3 chia theo `IG` nên dễ ưu tiên thuộc tính rời rạc có nhiều giá trị, làm phân mảnh mẫu và tăng tỷ lệ gặp giá trị chưa thấy ở fold kiểm tra. C4.5 chọn ngưỡng liên tục theo `IG` (T2) rồi dùng `GR` để phạt thuộc tính rời rạc nhiều nhánh nên tổng quát tốt hơn trên tập 690 dòng này; trong khi `sklearn` chia nhị phân CART trên các cột One-Hot.
 3. **`adult` (`sklearn` `0.8205` Acc / `0.7348` F1; `c45` `0.8115` Acc / `0.7168` F1; `id3` `0.7915` Acc / `0.7100` F1):**
-   - Sau khi sửa `c45` chọn ngưỡng liên tục theo `IG` (khớp T2) thay vì `GR` thuần, F1-macro của `c45` trên `adult` tăng rõ rệt từ `0.6334` lên `0.7168` (tránh chọn các ngưỡng quá lệch ở hai đầu mút có `SplitInfo` nhỏ). Khoảng cách còn lại so với `sklearn` đến từ việc `sklearn` chia nhị phân One-Hot trên các cột rời rạc nhiều giá trị thay vì chia nhiều nhánh như ID3/C4.5 `[NHẬN ĐỊNH CẦN KIỂM CHỨNG]`.
+   - Sau khi sửa `c45` chọn ngưỡng liên tục theo `IG` (khớp T2) thay vì `GR` thuần, F1-macro của `c45` trên `adult` tăng rõ rệt từ `0.6334` lên `0.7168` (tránh chọn các ngưỡng quá lệch ở hai đầu mút có `SplitInfo` nhỏ). Khoảng cách của ID3 so với `sklearn` được tách nguyên nhân ở mục 4.
+
+## 4. Thí nghiệm tách nguyên nhân (`experiments/results/sklearn_ablation.csv`)
+
+Giữ nguyên ID3 của nhóm, cùng 10 fold, cùng `max_depth = 8`, chỉ đổi cột rời rạc sang one-hot (chia nhị phân như `sklearn`).
+
+| Bộ dữ liệu | ID3 chia nhiều nhánh | ID3 one-hot | sklearn one-hot |
+|---|---:|---:|---:|
+| `credit_approval` | `0.7986` | `0.8232` | `0.8261` |
+| `mushroom` | `1.0000` | `1.0000` | `1.0000` |
+| `adult` | `0.7915` | `0.8205` | `0.8205` |
+
+- `[KẾT QUẢ TÍNH TOÁN]` Chỉ đổi cách chia cột rời rạc đã làm gần hết khoảng cách accuracy biến mất trên cả hai bộ có khác biệt.
+- `[NHẬN ĐỊNH CẦN KIỂM CHỨNG]` Lý do hợp lý là chia nhiều nhánh làm mẫu bị phân mảnh nhanh. Phần lệch nhỏ còn lại có thể do cách chọn khi hai phép chia hòa điểm.
